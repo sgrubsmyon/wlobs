@@ -42,10 +42,10 @@
         <div class="content-inner">
           <p>
           <ol>
-            <li>Sie können Lebensmittel (oben) und Handwerksartikel (unten) über zwei Auswahlbereiche hinzufügen:
+            <li>Sie können Produkte (aktuell nur Lebensmittel) über zwei Auswahlbereiche hinzufügen:
               Wählen Sie zuerst eine Produktgruppe aus und dann im Feld rechts davon eines der Produkte. Danach können
               Sie daneben die Stückzahl eingeben, ganz rechts erscheint der Gesamtpreis für dieses Produkt.</li>
-            <li>Über den Button (+ Lebensmittel hinzufügen/Handwerk hinzufügen) fügen Sie Produkte hinzu, über das
+            <li>Über den Button (+ Lebensmittel hinzufügen) fügen Sie Produkte hinzu, über das
               Mülltonnensymbol <span>(<ion-icon name="trash-outline" style="vertical-align: middle;"></ion-icon>)</span>
               können Sie sie löschen. Es gibt keine erforderliche Mindestbestellmenge pro Produkt.</li>
             <li>Geben Sie Ihre Kontaktdaten an, wir benötigen sie zur Abwicklung der Bestellung (und nur dafür).</li>
@@ -110,8 +110,9 @@
           er nicht mehr beim Importeur bestellt werden kann.
         </li>
         <li>
+          Aktuell können über dieses Formular nur Lebensmittel bestellt werden.
           Über die hier gezeigten Produkte hinaus können viele weitere Produkte
-          bestellt werden, wenn sie in den Webshops unserer Importorganisationen
+          bestellt werden (auch Handwerksartikel, also Nicht-Lebensmittel), wenn sie in den Webshops unserer Importorganisationen
           <a href="https://shop.el-puente.de/">El Puente</a>, <a href="https://www.globo-fairtrade.com/">Globo</a>,
           <a href="https://shop.weltpartner.de/">WeltPartner</a>, <a href="https://www.gepa-shop.de/">GEPA</a>,
           <a href="https://www.fairtradecenter.info/">FairTradeCenter Breisgau</a> und
@@ -147,7 +148,7 @@
         </div>
       </fieldset>
 
-      <fieldset class="elem-group" id="fieldset-khw">
+      <!-- <fieldset class="elem-group" id="fieldset-khw">
         <h3>2. Handwerk</h3>
         <div v-for="item in items.KHW" class="product-selection">
           <produktgruppe typ="KHW" v-bind:item="item" v-bind:items="items" v-bind:pgl="productGroupList.KHW">
@@ -162,7 +163,7 @@
           <label for="teil-betrag-khw">Teilbetrag Handwerk:</label>
           <input type="text" id="teil-betrag-khw" v-bind:value="zwischensumme('KHW')" disabled>
         </div>
-      </fieldset>
+      </fieldset> -->
       <fieldset class="elem-group">
         <div class="ges-betrag">
           <label for="ges-betrag">Gesamtbetrag (evtl. inkl. Pfand):</label>
