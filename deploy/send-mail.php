@@ -301,12 +301,10 @@ if ($_POST) {
     </p>
 
     <p>
-      Vielen Dank, dass Sie den Fairen Handel in Bonn und weltweit auch in
-      Corona-Zeiten unterstützen!
+      Vielen Dank, dass Sie den Fairen Handel in Bonn und weltweit unterstützen!
     </p>
 
     <p>
-      Bleiben Sie gesund!<br>
       Ihr Team vom Weltladen Bonn e.V.
     </p>
 
@@ -344,7 +342,7 @@ if ($_POST) {
     </p>
 
     <p>
-      Vielen Dank, dass Sie den Fairen Handel in Bonn und weltweit auch in Corona-Zeiten unterstützen!<br>
+      Vielen Dank, dass Sie den Fairen Handel in Bonn und weltweit unterstützen!<br>
       Ihr Team vom Weltladen Bonn e.V.
     </p>
 
