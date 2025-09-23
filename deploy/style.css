@@ -57,9 +57,10 @@
 }
 
 body {
-  font-family: 'Open Sans Condensed', sans-serif;
-  font-weight: 300;
+  font-family: 'Ubuntu', sans-serif;
+  /* font-weight: 100; */
   font-size: 1em;
+  line-height: 2em;
 }
 
 h1 {
