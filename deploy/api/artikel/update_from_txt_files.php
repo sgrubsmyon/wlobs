@@ -10,7 +10,7 @@ $secret_token = 'abc';
 $credentials = parse_ini_file($txt_dir . "config.ini");
 
 // First of all, before doing anything, check if user provided the correct secret token:
-$token_of_get = isset($_GET["token"]) ? $_GET["token"] : die();
+$token_of_get = $_GET["token"] ?? die();
 if ($token_of_get != $secret_token) {
   die();
 }
@@ -26,20 +26,19 @@ $output = null;
 $retval = null;
 exec("mysql -h$dbhost -u$dbuser -p$dbpass -e 'source sql/update_article_table.sql'", $output, $retval);
 
-if ($retval == 0) {
-  echo json_encode(
-    array(
-      "info" => "Successfully imported articles from TXT files into the DB."
-    )
-  );
-} else {
-  $output_str = null;
-  foreach ($output as $o) {
-    $output_str = $output_str . $o . " ";
-  }
-  echo json_encode(
-    array(
-      "error" => "Unsuccessful mysql execution. Return value: $retval. Returned output from command: " . $output_str
-    )
-  );
+switch ($retval) {
+  case 0:
+    echo json_encode(
+      [ "info" => "Successfully imported articles from TXT files into the DB." ]
+    );
+    break;
+  default:
+    $output_str = "";
+    foreach ($output as $o) {
+      $output_str .= "$o ";
+    }
+    echo json_encode(
+      [ "error" => "Unsuccessful mysql execution. Return value: $retval. Returned output from command: $output_str" ]
+    );
+    break;
 }
