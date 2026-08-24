@@ -44,13 +44,6 @@ try {
 
 function import_txt_file($conn, $file_path) {
     try {
-        echo json_encode(["debug" => [
-            "cwd" => getcwd(),
-            "file_path" => $file_path,
-            "file_exists" => file_exists($file_path) ? "YES" : "NO"
-        ]]);
-
-        // CSV-Datei öffnen
         $file = fopen($file_path, "r");
         if (!$file) {
             die(json_encode(["error" => "Fehler beim Öffnen der CSV-Datei " . $file_path]));
@@ -59,13 +52,38 @@ function import_txt_file($conn, $file_path) {
         $batch = [];
         $batchSize = 100; // 100 Zeilen pro Batch
         $rowCount = 0;
+        $buffer = ''; // Puffer für mehrzeilige Einträge
 
         $query = "INSERT INTO artikel (typ, sortiment, lieferant_name, " .
                     "artikel_nr, artikel_name, produktgruppen_name, " .
                     "vk_preis, pfand, mwst_satz, " .
                     "menge, einheit, herkunft) VALUES ";
 
-        while (($data = fgetcsv($file, 1000, "\t")) !== FALSE) {
+        while (($line = fgets($file)) !== false) {
+            // Normalisieren: CRLF → LF und Zeilenende entfernen
+            $line = str_replace(["\r\n", "\r"], "\n", $line);
+            $line = rtrim($line, "\n");
+
+            // Zeilenfortsetzung erkennen (Backslash am Ende)
+            if (rtrim($line) === '\\') {
+                $buffer .= rtrim(substr($line, 0, -1)); // Backslash entfernen
+                continue;
+            }
+
+            // Pufferinhalt zur aktuellen Zeile hinzufügen
+            if ($buffer !== '') {
+                $line = $buffer . $line;
+                $buffer = '';
+            }
+
+            // Leere Zeilen überspringen
+            if (trim($line) === '') {
+                continue;
+            }
+
+            // Zeile mit Tabulator parsen
+            $data = str_getcsv($line, "\t");
+
             // Escape der Daten (Funktion real_escape_string verhindert SQL Injection)
             $escapedData = array_map([$conn, 'real_escape_string'], $data);
             $batch[] = "('" . implode("','", $escapedData) . "')";
@@ -90,7 +108,6 @@ function import_txt_file($conn, $file_path) {
         }
 
         fclose($file);
-
         echo json_encode(["info" => "Erfolgreich $rowCount Zeilen importiert."]);
     } catch (Exception $e) {
         // Bei Fehler: Transaktion zurückrollen
