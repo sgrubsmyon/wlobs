@@ -372,10 +372,10 @@
             } else {
               const dom = document.createElement("template");
               dom.innerHTML = response.data;
-              const img = dom.content.querySelector(".product--image-container .image--media > img"); // larger image
+              const img = dom.content.querySelector(".image--box > .image--element"); // larger image
               // const img = dom.content.querySelector("img"); // smaller image, then use "srcset" attribute
               if (img) {
-                url = img.src;
+                url = img.getAttribute("data-img-large");
                 prod.imgStyle = imgStyle(url);
               } else {
                 url = fallback_url;
